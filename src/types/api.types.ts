@@ -4,6 +4,5 @@ declare module 'express-serve-static-core' {
   interface Locals {
     requestId: string;
     route?: string;
-    input: Record<string, unknown>;
   }
 }

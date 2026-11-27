@@ -3,8 +3,8 @@ import { readEnvironment } from './config/environment.ts';
 import { logger } from './utils/logger.ts';
 
 try {
-  const { PORT } = readEnvironment();
-  const server = createApp().listen(PORT, () =>
+  const { NODE_ENV, PORT } = readEnvironment();
+  const server = createApp({ mode: NODE_ENV }).listen(PORT, () =>
     logger('info', { event: 'listening', port: PORT }),
   );
   server.on('error', () => {

@@ -1,11 +1,16 @@
-import type { Request, RequestHandler, Response } from 'express';
+import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import type { ZodType } from 'zod';
 import { ValidationError } from '../errors/httpErrors.ts';
 import { validationIssues } from './errorHandler.ts';
 
 export function validateRequest<Output>(
   schema: ZodType<Output>,
-  handle: (input: Output, req: Request, res: Response) => void | Promise<void>,
+  handle: (
+    input: Output,
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ) => void | Promise<void>,
 ): RequestHandler {
   return (req, res, next) => {
     const parsed = schema.safeParse({
@@ -22,6 +27,6 @@ export function validateRequest<Output>(
       return;
     }
 
-    return handle(parsed.data, req, res);
+    return handle(parsed.data, req, res, next);
   };
 }
